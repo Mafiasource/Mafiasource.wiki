@@ -11,4 +11,5 @@ Contributors may always work straight from existing source code files.
 They may push work under their own directories and namespaces as explained above but it's not required nor recommended.
 
 Contributors that wish to work from their own directories and namespaces can do so freely for now.
-Will update this wiki asap whenever a standard is defined for contributors architecture.
+Will update this wiki asap whenever a standard is defined for your own contributor architecture.
+
