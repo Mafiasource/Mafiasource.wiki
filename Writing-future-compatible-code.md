@@ -8,8 +8,8 @@ Following these 3 simple rules can avoid compatibility / interference issues for
 Won't stop anyone from changing existing code (nobody wants an exact copy) but keep in mind that doing so may render our future updates unreliable for your altered project. Git Ignoring your customized existing code is a possibility as well as your custom htaccess, config, etc.. for convenience.
 
 Contributors may always work straight from existing source code files.
-They may push work under their own directories and namespaces as explained above but it's not required nor recommended.
 
-Contributors that wish to work from their own directories and namespaces can do so freely for now.
-Will update this wiki asap whenever a standard is defined for your own contributor architecture.
+Contributors that wish to work from their own directories and namespaces can work under app/.., src/.. and web/.. ..contributor/githubusername
+Avoid mixing code commits for both work methods (existing/own) as well as avoid mixing any code that builds on / extends but not limited to modifications of existing code. Doing so gives us the chance to check up to 2 commits to easily find where our code got modified and in your next commit can review your main update.
+ 
 
