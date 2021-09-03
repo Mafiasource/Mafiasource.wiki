@@ -9,7 +9,7 @@ Won't stop anyone from changing existing code (nobody wants an exact copy) but k
 
 Contributors may always work straight from existing source code files.
 
-Contributors that wish to work from their own directories and namespaces can work under app/.., src/.. and web/.. ..contributor/githubusername
-Avoid mixing code commits for both work methods (existing/own) as well as avoid mixing any code that builds on / extends but not limited to modifications of existing code. Doing so gives us the chance to check up to 2 commits to easily find where our code got modified and in your next commit can review your main update. PHP Namespaces (src) can be named like the example above. app, src & web replaced with your githubusername.
+Contributors that wish to work from their own directories and namespaces can work under src/contributor/githubusername
+Avoid mixing code commits for both work methods (existing/own) as well as avoid mixing any code that builds on / extends but not limited to modifications of existing code. Doing so gives us the chance to check up to 2 commits to easily find where our code got modified and in your next commit can review your main update. PHP Namespaces (src) can be named like the example above. src replaced with your githubusername.
  
 
