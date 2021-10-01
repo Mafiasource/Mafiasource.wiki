@@ -395,7 +395,7 @@ Now it's up to you to define all routes needed for your web application and link
 
 ## Step 5:
 Creating the not found page with 2 sub steps. (Now it's actualy all about creating the pages)
-Gratz you have succesfully finished your setup to start working realy fast and realy productive in the future!
+You have successfully finished your initial setup so far!
 
 ### Step 5.1:
 Creating the controller
