@@ -21,7 +21,7 @@ I'm also going to introduce people to using a one index controller for their web
 Some would recommend using a class for your controllers as well (which you can perfectly do by the end of this tutorial) but i write what the controller has to do and let the modal class(es) take care of its logic.
 The modal(s) than may or may not interact with our database classes or even entity classes if we'd like to store data inside an object.
 
-Using a class for your controllers is perfectly fine but quite unnecessary because the controller just needs to do one thing imo. (Interact with it's modal and generate the correct view)
+Using a class for your controllers is perfectly fine but quite unnecessary because the controller just needs to do one thing imo. (Interact with its model and generate the corresponding view)
 
 ## The setup:
 Before we begin we will need all of the following resources:
