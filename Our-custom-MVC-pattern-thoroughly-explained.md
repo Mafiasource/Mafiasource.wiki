@@ -1065,7 +1065,7 @@ So basicaly our view content starting from the form should look something like t
 ```
 
 - As you can see this is a simple example of a form that we have inserted in our view.
-- Our action tag is our homepage note how using the routing class we obtain our path for that route and include it in our action tag. So in simple terms, need to change a route? Change it once in routes.php array an programm your structure smart-coded and not hard-coded so you don't have to change a bunch of files for one simple route.
+- Our action tag is our homepage note how using the routing class we obtain our path for that route and include it in our action tag. So in simple terms, need to change a route? Change it once in routes.php array and structure your program in a smart way so you don't have to change a bunch of files for one route / url.
 As you need to notice you can really apply a lot of these techniques to make your web application more reliable for future use.
 - Than we have a user input field that we handle in our controller below.
 - Also our hidden security token to prevent CSRF attacks, and last our button to submit the action.
