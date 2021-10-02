@@ -9,7 +9,7 @@ This tutorial will include a lot copy paste work, by the end you should have a w
 
 As you will see by the end of this tutorial your structure will have many files in opposition of plain 1 file PHP writing, but it has a nice structure to process any kind of action.
 After that it's all about creating pages implementing a controller and a view where our controller would interact with the desired model(s).
-This method will reduce allot of time spent in the future, because in opposition of working with single PHP files mixed with html and more you will be able to seperate those layers which will result in clearer code simply put you will know what to edit / add and where to do it.
+This method will reduce allot of time spent in the future, because in opposition of working with single PHP files mixed with html and more you will be able to separate those layers which will result in clearer code simply put you will know what to edit / add and where to do it.
 Annother great advantage is that you can re-use any previous written code from your model or view layers. For example a single login process (PHP sided) on multiple pages, or even a single login form (HTML/CSS) on multiple pages.
 As you will advance your skills working with this method you will also start to notice allot of other great advantages with many other open-source vendors you can use, even your client sided code will be completly programmable.
 
@@ -615,7 +615,7 @@ Now our controller "Uses" this class. 
 In this class we can handle all our users logic wheter someone is logging in or out, or writing a post or even changing their password.
 Note: we have not yet written any HTML form to interact with users so don't start dreaming.
 
-Now Me Myself and I like to get my business and data seperate.
+Now Me Myself and I like to get my business and data separate.
 For that i create another folder in src/ named Data.
 Every business class wil have it's own Data class if the class need's to interact with a database.
 
@@ -775,7 +775,7 @@ The next code goes into UserDAO class as a function,** It is very important to q
 
 And this is how we query in our application.
 
-So te get back to our not_found controller we can actualy interact with our model layer, where our model layer can interact with the database itself with a seperate class.
+So te get back to our not_found controller we can actualy interact with our model layer, where our model layer can interact with the database itself with a separate class.
 If we now edit our not_found controller like so:
 ```php
 <?PHP
