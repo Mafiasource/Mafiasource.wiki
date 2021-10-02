@@ -53,14 +53,12 @@ So mmediatly in public_html you create a new file (if not already exsist) and na
 ```apacheconf
 DirectoryIndex /web/index.php
 Options -Indexes
-DirectoryIndex /web/index.php
-Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    #RewriteCond %{REQUEST_URI} /sitemap.xml #These are lines that have to be manualy accessible for SEO optimalisation / Remove comment if not working local
-    #RewriteRule .* - [S=99999999999999]     #These are lines that have to be manualy accessible for SEO optimalisation / Remove comment if not working local
-    #RewriteCond %{REQUEST_URI} /robots.txt  #These are lines that have to be manualy accessible for SEO optimalisation / Remove comment if not working local
-    #RewriteRule .* - [S=99999999999999]     #These are lines that have to be manualy accessible for SEO optimalisation / Remove comment if not working local
+    #RewriteCond %{REQUEST_URI} /sitemap.xml # Add lines that have to be manualy accessible for SEO optimalisation
+    #RewriteRule .* - [S=99999999999999]     # Add lines that have to be manualy accessible for SEO optimalisation
+    #RewriteCond %{REQUEST_URI} /robots.txt  # Add lines that have to be manualy accessible for SEO optimalisation
+    #RewriteRule .* - [S=99999999999999]     # Add lines that have to be manualy accessible for SEO optimalisation
     RewriteCond %{REQUEST_URI}::$1 ^(/.+)/(.*)::\2$
     RewriteRule ^(.*) - [E=BASE:%1]
     RewriteCond %{ENV:REDIRECT_STATUS} ^$
@@ -475,7 +473,7 @@ The not found template actualy extends another template, so in simple terms my n
 
 ## Step 6:
 Creating the base template as required by step 5.2.
-Now head over to the **/public_html/app/Resources/Views** directory (Create if needed DUH!) and create the file: **base.twig**
+Now head over to the **/public_html/app/Resources/Views** directory (Create if needed) and create the file: **base.twig**
 Note: The code bellow is code of my web application as i said before HTML and CSS is all up to you:
 ```twig
 {% spaceless %}
