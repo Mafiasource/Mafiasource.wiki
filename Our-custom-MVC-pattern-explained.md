@@ -14,11 +14,11 @@ Annother great advantage is that you can re-use any previous written code from y
 As you will advance your skills working with this method you will also start to notice allot of other great advantages with many other open-source vendors you can use, even your client sided code will be completly programmable.
 
 **What is MVC ?**
-My explenation would be a Model: class where we handle all of the logic related to a page or action, a View: template ie. HTML/CSS and some resources and a Controller: PHP file where we process all of the page's routes and actions then let the modal take care of its logic before returning a corresponding view.
+My explenation would be a Model: class where we handle all of the logic related to a page or action, a View: template ie. HTML/CSS and some resources and a Controller: PHP file where we process all of the page's routes and actions then let the model take care of its logic before returning a corresponding view.
 I'm also going to introduce people to using a one index controller for their web application, and using a templating engine like twig for faster and understandable twig code template rendering.
 
-Some would recommend using a class for your controllers as well (which you can perfectly do by the end of this tutorial) but i write what the controller has to do and let the modal class(es) take care of its logic.
-The modal(s) than may or may not interact with our database classes or even entity classes if we'd like to store data inside an object.
+Some would recommend using a class for your controllers as well (which you can perfectly do by the end of this tutorial) but i write what the controller has to do and let the model class(es) take care of its logic.
+The model(s) than may or may not interact with our database classes or even entity classes if we'd like to store data inside an object.
 
 Using a class for your controllers is perfectly fine but quite unnecessary because the controller just needs to do one thing imo. (Interact with its model and generate the corresponding view)
 
@@ -42,6 +42,8 @@ In public_html we will now create our application tree for example:
 robots.txt
 sitemap.xml
 ```
+
+Good to know that thoughout this whole tutorial when we're discussing the model layer we're talking about everything in the src/ directory except src/Controllers/ and src/Views/
 
 ## Step 1:
 Creating the .htacces file to link all browser users to the same page on every request. (our front controller in /web/index.php )
@@ -607,7 +609,7 @@ if($userProfile) $loggedIn = true;
 */
 ```
 
-That was an example of a controller interacting with it's modal. Just create the Modal in it's right directory: **/public_html/src/Business** as UserService.php
+That was an example of a controller interacting with its model. Just create the Model in it's right directory: **/public_html/src/Business** as UserService.php
 Now our controller "Uses" this class. 
 In this class we can handle all our users logic wheter someone is logging in or out, or writing a post or even changing their password.
 Note: we have not yet written any HTML form to interact with users so don't start dreaming.
@@ -772,7 +774,7 @@ The next code goes into UserDAO class as a function,** It is very important to q
 
 And this is how we query in our application.
 
-So te get back to our not_found controller we can actualy interact with our modal layer, where our modal layer can interact with the database itself with a seperate class.
+So te get back to our not_found controller we can actualy interact with our model layer, where our model layer can interact with the database itself with a seperate class.
 If we now edit our not_found controller like so:
 ```php
 <?PHP
@@ -1081,7 +1083,7 @@ if(isset($_POST['submit']))
     $userInput = $security->xssEscape($_POST['user_input']); //Make sure the users input is safe, if not make it safe.(If we would store it for our view)
     if($security->checkToken($_POST['security_token']))
     {
-        //No CSRF Attack process inputs and who knows what else, make sure to handle as much logic you can inside your modal layer and maybe eventualy redirect the user to another or the same page.
+        //No CSRF Attack process inputs and who knows what else, make sure to handle as much logic you can inside your model layer and maybe eventualy redirect the user to another or the same page.
         if($user->submitUserAction($userInput)) //You would also need to create that yourself.
         {
             $route->createActionMessage($user::succesMessage("No errors, our form is submitted")); //And a action message to be displayed after the user gets headed.
@@ -1108,7 +1110,7 @@ And this is our controller, it has some incompleted code view sided to be initia
 Also everything should work fine except for the submitUserAction function that doesn't exsist yet.
 It is important to head the user to the same or another url after any action either valid or invalid, this is to avoid spam submitting forms.
 And with the exit tag we make sure the script stops immediatly after heading the user, this to avoid saving the previous route also for security reasons.
-And of course you can find yourself a way to simplify this process, like handling the action messages and heading also in the modal however you like.
+And of course you can find yourself a way to simplify this process, like handling the action messages and heading also in the model however you like.
 
 If you however forget to apply these security measures your application can be vulnerable for these web hacking technologies.
 
