@@ -393,6 +393,7 @@ This array goes into **/public_html/app/config/routes** as routes.php:
 ```
 
 Now it's up to you to define all routes needed for your web application and link them with the correct controllers.
+A good rule that I follow myself is to define routes with a fixed name ('home' => array(..)) in case the URL or controller should change in the future, changing the name is not advised if you want to use your assigned routes throughout the entire application.
 
 ## Step 5:
 Creating the not found page with 2 sub steps. (Now it's actualy all about creating the pages)
