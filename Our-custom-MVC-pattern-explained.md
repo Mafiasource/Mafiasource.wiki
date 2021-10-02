@@ -651,7 +651,7 @@ class UserService
 ```
 
 As you can see our Business layer for UserService also uses the UserDAO data class.
-In that class there will be all functions to edit, insert, select,... anything related to our database.
+In that class there will be all functions to edit, insert, select,... anything related to our database table user.
 
 Also i have made 2 functions in the UserService already which is showing a error message or success message to the user.
 For simplicity reasons i have included HTML inside the functions, but note: HTML should never be written except in the view layer.
