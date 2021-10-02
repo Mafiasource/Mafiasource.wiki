@@ -23,7 +23,7 @@ Using a class for your controllers is perfectly fine but quite unnecessary becau
 ## The setup:
 Before we begin we will need all of the following resources:
 - An editor for both PHP / HTML and CSS code is recommended (May show you errors before you even debug)
-- Twig library to implent in our source later: [download the latest version](https://github.com/twigphp/Twig/tags) and extract **/Twig(version)/lib/Twig** somewhere save for later use.
+- Twig library to implement in our source later: [download the latest version](https://github.com/twigphp/Twig/tags) and extract **/Twig(version)/lib/Twig** somewhere save for later use.
 - Autoloading class which is included in doctrine common files: [download](https://github.com/doctrine/common) and extract **/common_master/lib/Doctrine** somewhere save.
 - Last but not least a session manager to stop session hijackers: [download](https://raw.githubusercontent.com/Mafiasource/Mafiasource/main/public_html/vendor/SessionManager.php)
 
