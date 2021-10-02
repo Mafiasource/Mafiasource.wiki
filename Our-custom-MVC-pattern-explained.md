@@ -402,7 +402,7 @@ You have successfully finished your initial setup so far!
 ### Step 5.1:
 Creating the controller
 Now once we create the controller we can handle every possible action for that page. Depending on what action you do you might get another page..
-This is where the view comes in handy.
+This is where we start to notice the benefits of seperatating our views.
 
 Our not_found controller which should be in **/public_html/src/Controllers** as notfound.php: (Like defined in the routes)
 ```php
