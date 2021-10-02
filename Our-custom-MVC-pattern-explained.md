@@ -3,18 +3,18 @@ Please note that this tutorial is outdated and has not been tested since 2016 th
 Greetings visitor,
 
 I once wrote this tutorial which is based on the application Mafiasource itself.
-You should not proceed if you do not have a basic knowledge of PHP and an expert knowledge of HTML, this tutorial wil learn some advanced stuff that is simply not meant for starters.
-In this tutorial i will asume you know HTML and CSS perfectly, also PHP should not be new for you, if so this tutorial will fit you perfectly!
-This tutorial will be much copy paste work, by the end you should have a working structure though i do recommend reading every single word in this tutorial to understand what is going on exactly.
+You should not proceed if you do not have a basic knowledge of PHP and an expert knowledge of HTML, this tutorial will learn some more advanced web development that is simply not meant for starters.
+In this tutorial I will assume you know HTML and CSS perfectly, also PHP should not be new for you, if so this tutorial will fit you perfectly!
+This tutorial will include a lot copy paste work, by the end you should have a working structure though i do recommend reading every single word in this tutorial to understand what is going on exactly.
 
-As you will see by the end of this tutorial your structure will have many files in opposition of plain PHP writing, but it has a nice structure to process any kind of action.
-After that it's all about creating pages implementing a controller and a view where our controller would interact with the desired modal(s).
-This work method will reduce allot of work time spent in the future, because in opposition of working with plain PHP files mixed with html and stuff you will be able to seperate those layers which results in clearer code simply put you will know what to edit and where to edit it.
-Annother great advantage is that you can re-use any previous written code from your modal or view layers. For example a single login system (PHP sided) on multiple pages, or even a single login form (HTML/CSS) on multiple pages.
-As you will advance your skills working with this method you will also start to notice allot of other great advantages in many other open-source vendors you can use, even your client sided code will be completly programmable.
+As you will see by the end of this tutorial your structure will have many files in opposition of plain 1 file PHP writing, but it has a nice structure to process any kind of action.
+After that it's all about creating pages implementing a controller and a view where our controller would interact with the desired model(s).
+This method will reduce allot of time spent in the future, because in opposition of working with single PHP files mixed with html and more you will be able to seperate those layers which will result in clearer code simply put you will know what to edit / add and where to do it.
+Annother great advantage is that you can re-use any previous written code from your model or view layers. For example a single login process (PHP sided) on multiple pages, or even a single login form (HTML/CSS) on multiple pages.
+As you will advance your skills working with this method you will also start to notice allot of other great advantages with many other open-source vendors you can use, even your client sided code will be completly programmable.
 
 **What is MVC ?**
-In terms it speaks of a Modal (class where we handle all of the logic related to a page) a View (template ie: HTML/CSS and some resources) and a Controller (PHP file where we process all of the page's actions and let the modal take care of it.)
+My explenation would be a Model: class where we handle all of the logic related to a page or action, a View: template ie. HTML/CSS and some resources and a Controller: PHP file where we process all of the page's routes and actions then let the modal take care of its logic before returning a corresponding view.
 I'm also going to introduce people to using a one index controller for their web application, and using a templating engine like twig for faster and understandable twig code template rendering.
 
 Some would recommend using a class for your controllers as well (which you can perfectly do by the end of this tutorial) but i write what the controller has to do and let the modal class(es) take care of its logic.
@@ -83,7 +83,7 @@ In our front-controller we will setup:
 - strict error reporting for debuging.
 - We will make classes that can be autoloaded in our whole application source using the autoloading vendors.
 - Setup the session manager
-- Setup a routing system for router -> controller.
+- Setup a routing system with mapped routes and their controllers.
 
 Before we can start writing the index controller we need to make sure we can use the session manager, the autoloading class and the twig engine, to do so please upload the previously saved Doctrine map to **/public_html/vendor** you now have: public_html/vendor/Doctrine.
 Now for the session Manager you can upload it directly to **/public_html/vendor** make sure to save it as a PHP extension and not a TXT (like i uploaded).
@@ -148,7 +148,7 @@ if($route->getController() != FALSE) //If we get a valid controller it will exec
 And again, the user will always be browsing on this page no mather what.
 This index file is the only file we will be using require or include functions (PHP) because this is our front-controller and our autoloading class will only be triggered once there's an exsisting route.
 In the rest of the application we can use the use statements to autoload a class instead of require / include every time. (Because when a user reaches another part of the application (Ex. a controller) he requested an exsisting route)
-Autoloading has less impact on server load especialy on large web application with lots of logic because any PHP file just use's what it needs while it doesn't have to include or require anything or everything physicaly, classes are "autoloaded" this allows us to dynamicaly obtain what we need in parts of our application and nothing more nothing less.
+Autoloading has less impact on server load especialy for large web application with lots of logic because any PHP file just use's what it needs while it doesn't have to include or require anything or everything physicaly, classes are "autoloaded" this allows us to dynamicaly obtain what we need in parts of our application and nothing more nothing less without "loading" a class more than once in one runtime cycle.
 Remember: you can only autoload classes and no plain PHP files.
 Important to notice is that every class that needs to be able to be autoloaded is going to get a namespace. This namespace is the directory the class is in. and don't mis it's \ instead of / for both namespace and use statements to jump directories.
 
@@ -179,7 +179,7 @@ Creating the routing class and seting up the routes and controllers.
 You might ask yourself what the * are routes?
 As we don't direct our user to every single page anymore we need some kind of routing system te determine wheter a users is loggin in or reading the news or registering ...
 Routes are the URI's requested in our browser as we can create every route ourselfs we can create beautifull SEO applications too.
-Example of a route (bold): [url=http://v3.mafiasource.be]http://v3.mafiasource.be[/url]**/game/summary/info**
+Example of a route (bold): https://mafiasource.nl**/game/summary/info**
 
 Now before we can setup the routes and controllers we need a routing class i have written quite a good routing class for you already:
 ```php
