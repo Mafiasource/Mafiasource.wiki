@@ -896,7 +896,7 @@ These are a small example of how to bind your functions into twig filters, in ou
 Another great way to expand your view functions and filters, before adding a function please make sure it doesn't already exsist therefore you can visit Twig's official website for any [info and documentation](http://twig.sensiolabs.org)
 
 ## Update 2:
-Starting to work very safe, not just database sided where we made sure any ser input is binded in prepared statements.
+Starting to work very safe, not just database sided where we made sure any user input is binded in prepared statements.
 
 Now we also have to make sure we protect ourselves from several other kinds of attacks where mostly the client side is used as a hacking method either by hijacking sessions or manipulating our view contents.
 Our sessions are already protected from hijacking inside the session manager (again feel free to change any settings inside the session manager) but still our view content needs protection too especialy when working with forms to submit any user input.
