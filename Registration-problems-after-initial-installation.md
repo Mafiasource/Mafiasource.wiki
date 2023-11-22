@@ -5,4 +5,4 @@ Otherwise please create an issue describing your problem as best you can with an
 
 ## References
 - [Issue #31](https://github.com/Mafiasource/Mafiasource/issues/31)
-- [Commit comment](https://github.com/Mafiasource/Mafiasource/commit/9e03a227482675b3ac2982d46edbe402aaf8ccb8#commitcomment-128347432).
+- [Commit comment](https://github.com/Mafiasource/Mafiasource/commit/9e03a227482675b3ac2982d46edbe402aaf8ccb8#commitcomment-128347432) (Migration notes)
