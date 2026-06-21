@@ -1,5 +1,5 @@
 Dear users
 
-Mafiasource OOBE installation does not easily allow for the setup of a strict CSP policy on an HTTP(S) environment. The following CSP snippet can be used as inspiration to lock down your game's CSP policy for HTTPS environments.
+Mafiasource OOBE installation does not easily allow for the setup of a strict CSP policy on an HTTP(S) environment. The following CSP snippet can be used as inspiration to lock down your game's CSP policy for HTTPS environments. **Replace** static.mafiasource.nl with your static subdomain:
 
 ```Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.fontawesome.com https://static.mafiasource.nl; font-src 'self' https://fonts.gstatic.com https://use.fontawesome.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://www.google.com https://www.paypalobjects.com https://challenges.cloudflare.com https://static.mafiasource.nl; frame-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://fonts.googleapis.com https://static.mafiasource.nl; upgrade-insecure-requests"```
