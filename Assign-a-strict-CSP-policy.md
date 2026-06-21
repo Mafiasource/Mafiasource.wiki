@@ -1,5 +1,11 @@
 Dear users
 
-Mafiasource OOBE installation does not easily allow for the setup of a strict CSP policy on an HTTP(S) environment. The following CSP snippet can be used as inspiration to lock down your game's CSP policy for HTTPS environments. The following code snippet replaces [line 143](https://github.com/Mafiasource/Mafiasource/blob/c5b51faf83f5297467c86db71ec9db8c6712e7d6/public_html/.htaccess#L143) in [public_html/.htaccess](https://github.com/Mafiasource/Mafiasource/blob/c5b51faf83f5297467c86db71ec9db8c6712e7d6/public_html/.htaccess) **Replace** static.mafiasource.nl with your static subdomain:
+A Content Security Policy (CSP) defines which front-end resources are allowed to be loaded and executed by your web application. These resources include scripts, stylesheets, fonts, images, and other asset types.
+
+A traditional CSP configuration uses allowlists to specify which third-party domains are permitted for each resource type. If you require an even stricter security posture, consider researching nonce-based CSP implementations.
+
+The default Mafiasource installation does not make it straightforward to configure a strict CSP in an HTTP(S) environment. However, the following CSP can serve as a starting point for securing your game in an HTTPS-only environment.
+
+Replace [line 143](https://github.com/Mafiasource/Mafiasource/blob/c5b51faf83f5297467c86db71ec9db8c6712e7d6/public_html/.htaccess#L143) in [public_html/.htaccess](https://github.com/Mafiasource/Mafiasource/blob/c5b51faf83f5297467c86db71ec9db8c6712e7d6/public_html/.htaccess) with the snippet below. Be sure to replace `static.mafiasource.nl` with your own static asset domain.
 
 ```Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.fontawesome.com https://static.mafiasource.nl; font-src 'self' https://fonts.gstatic.com https://use.fontawesome.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://www.google.com https://www.paypalobjects.com https://challenges.cloudflare.com https://static.mafiasource.nl; frame-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://fonts.googleapis.com https://static.mafiasource.nl; upgrade-insecure-requests"```
